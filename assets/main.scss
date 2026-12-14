@@ -306,7 +306,7 @@ body {
   right: 30px;
   bottom: 30px;
   color: var(--accent);
-  content: "READ FIELD NOTE  ↗";
+  content: "READ ARTICLE  ↗";
   font-size: 10px;
   font-weight: 750;
   letter-spacing: 0.13em;
@@ -448,21 +448,24 @@ body {
 
 .site-header .wrapper {
   min-height: 76px;
-  display: flex;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
   align-items: center;
-  justify-content: space-between;
-  gap: 32px;
+  column-gap: clamp(32px, 6vw, 80px);
 }
 
 .site-title,
 .site-title:visited {
+  display: block;
   float: none;
-  flex: 0 1 auto;
+  width: fit-content;
+  max-width: 100%;
   color: var(--ink);
   font-family: Georgia, "Times New Roman", serif;
-  font-size: 18px;
-  font-weight: 700;
-  letter-spacing: -0.035em;
+  font-size: clamp(15px, 1.6vw, 18px);
+  font-weight: 600;
+  letter-spacing: 0.015em;
+  line-height: 1.4;
 }
 
 .site-nav .page-link,
@@ -482,8 +485,8 @@ body {
 
 .site-nav {
   float: none;
-  flex: 0 0 auto;
-  margin-left: auto;
+  justify-self: end;
+  margin: 0;
 }
 
 .site-nav .trigger {
@@ -704,19 +707,22 @@ body {
 @media screen and (max-width: 600px) {
   .site-header .wrapper {
     min-height: 62px;
-    gap: 12px;
+    grid-template-columns: minmax(0, 1fr) auto;
+    column-gap: 12px;
   }
 
   .site-title,
   .site-title:visited {
     max-width: calc(100% - 58px);
-    font-size: 16px;
+    font-size: 15px;
     line-height: 1.25;
+    letter-spacing: 0.005em;
   }
 
   .site-nav {
     position: absolute;
     right: 18px;
+    justify-self: auto;
     background: var(--paper);
     border-color: var(--line);
   }
