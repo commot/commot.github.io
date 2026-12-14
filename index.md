@@ -3,4 +3,4 @@ layout: home
 title: Home
 ---
 
-Welcome to **Platform Engineering Field Notes**. This site is the launchpad for posts on platform engineering patterns, cloud architecture, and supply-chain reliability.
+Welcome to **Platform Engineering: A Perspective from the Trenches**—practical field notes on platform engineering, container supply chains, cloud architecture, and the trade-offs that emerge in real teams.
