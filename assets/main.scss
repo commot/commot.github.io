@@ -298,10 +298,50 @@ a:hover {
   line-height: 1.6;
 }
 
+.post-content .highlighter-rouge .highlight {
+  background: #20262b;
+  color: #f3f0e9;
+}
+
+.post-content .highlight .c,
+.post-content .highlight .cm,
+.post-content .highlight .c1 {
+  color: #a9b5b0;
+}
+
+.post-content .highlight .k,
+.post-content .highlight .kc,
+.post-content .highlight .kd,
+.post-content .highlight .kn,
+.post-content .highlight .kp,
+.post-content .highlight .kr,
+.post-content .highlight .kt {
+  color: #78c7b5;
+}
+
+.post-content .highlight .s,
+.post-content .highlight .s1,
+.post-content .highlight .s2,
+.post-content .highlight .sb,
+.post-content .highlight .sc,
+.post-content .highlight .sd,
+.post-content .highlight .sh,
+.post-content .highlight .si,
+.post-content .highlight .sx {
+  color: #e6bf7a;
+}
+
 .post-content code {
   border-color: var(--rule);
   border-radius: 3px;
   background: #f0eee8;
+}
+
+.post-content pre code {
+  padding: 0;
+  border: 0;
+  background: transparent;
+  color: inherit;
 }
 
 .site-footer {
