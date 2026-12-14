@@ -64,15 +64,15 @@ If you want to actually secure modern delivery, you have to stop treating the su
 3.  **The artifact registry:** Your actual front gate for base images, OS packages, and third-party libraries, backed by strict controls on who can pull and from where.
 4.  **Production runtime:** Where minimal, hardened images should strip away everything an application doesn't strictly need to run.
 
-It's time to think through the full supply chain: every border, every internal user (human or AI), and every step from laptop to production. Because if you aren't controlling what crosses those borders, someone (or something) else is.
+Follow the chain from laptop to production, including every human or AI actor and every boundary software crosses. That visibility matters for another reason: only when you know what entered, where it runs, and what it can reach can you judge what a vulnerability finding means in practice.
 
-## One Last Note on Severity vs. Risk
+## Understand the Actual Risk in Your Supply Chain
 
-If anyone from security is listening, junior, mid, or senior, please, please, please realise this: **a high or critical vulnerability is not automatically a high risk.**
+A vulnerability score is a useful starting point, but it can't tell you the whole story. Is the affected package even in your environment? Where does it run, and what can it reach? The same flaw can mean very different things in a short-lived CI runner and in a production service. And don't assume "non-prod" means harmless. A dev system might still have valuable credentials or access to your source code and build systems.
 
-A high risk is a vulnerability sitting in a position where it can actually be exploited and where it genuinely adds to your attack surface. Context is, and will always be, king. That context includes whether the software is running on infrastructure you trust, and whether that infrastructure is isolated and monitored appropriately. If you blindly prioritise every high and critical vulnerability that walks through the door without looking at where it runs or how it can be reached, you will burn out your engineers and destroy trust with your app teams.
+This is where environmental context helps. Our FIRST overlords and masters of CVSS recommend adding it to the score. The spec doesn't require it, but from a platform and app perspective, I say it should be non-negotiable. If that context is left undefined, it doesn't mean someone checked your environment and decided the risk was low. It means the score doesn't include it.
 
-In a modern world where AI is actively probing and attacking perimeters at machine speed, chasing every raw vulnerability rating is a losing game. If we keep prioritising every vulnerability in isolation rather than fully understanding and controlling our end-to-end supply chain, we have already lost.
+And no, this isn't just a production versus non-production checkbox. Look at what's actually there, how it's exposed, what protections are in place, and what could happen if it were compromised. Even if it was, how confident are you of your environment segregation? Security, platform, and app teams each know different parts of that story, so talk it through. Pinging someone with "fix this" isn't helpful without a conversation about the actual risk and the options. Chasing every high or critical finding like it's the same emergency will burn people out and bury the issues that matter most. Know what's in your chain, understand the real risk, and prioritize from there.
 
 ---
 
