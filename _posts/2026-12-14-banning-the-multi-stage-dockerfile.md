@@ -23,7 +23,7 @@ And then there’s governance. Trying to lint and enforce security policies acro
 
 ## The Way Forward: Shift Left the Multi-stage
 
-When you hit this wall, the usual industry advice is to reach for Cloud Native Buildpacks. That’s a great answer if you have a massive platform org. If you’re a small platform team supporting a polyglot environment? It’s just not going to fly.
+When you hit this wall, the usual industry advice is to reach for Cloud Native Buildpacks. They work great if you have a massive platform org or a heavily standardized, single-language estate. If you’re a small platform team wrangling a messy polyglot environment behind private registries and CI gates? Maintaining custom builders, debugging opaque lifecycle failures, and still having to duplicate builds for SAST and test reports just isn't going to fly.
 
 The actual way forward is simpler: **shift the multi-stage pattern left.**
 
@@ -49,7 +49,7 @@ FROM mcr.microsoft.com/dotnet/aspnet:8.0-chiseled AS runtime
 # Minimal hardened production base; no SDK or build toolchain
 ```
 
-From there, your CI/CD pipeline (whether Azure DevOps or GitHub Actions) executes its build, test, and scan tasks *inside* the golden builder container. You still get environment and architecture parity, but your native CI tasks work out of the box. Once the artifact is built and tested, it gets dropped into a dead-simple, single-stage runtime Dockerfile in the application repo:
+From there, your CI/CD pipeline (whether Azure DevOps or GitHub Actions) executes its build, test, and scan tasks *inside* the golden builder container. You still get environment and architecture parity, but your native CI tasks work out of the box. Once the artifact is built and tested, it gets dropped into a dead-simple, single-stage runtime Dockerfile in the application repo (don't hate me! Wrangling non-root users and workspace mounts from CI steps into the runtime image isn't always dead-simple, but it's only a few angry keyboard taps away!):
 
 ```dockerfile
 # Application Repo (Single-stage Runtime)
@@ -77,7 +77,7 @@ No platform decision is free, and this one comes with real trade-offs:
 
 ## When Does Multi-stage Actually Make Sense?
 
-There *are* cases where a multi-stage Dockerfile still makes sense—mainly with interpreted languages (like Python or Ruby) and lightweight JavaScript/Node.js apps. Because tests and SAST can run directly against the source code and lockfiles without a heavy upfront compilation step, you don't need extra CI instrumentation and can let the Dockerfile handle the end-to-end build with much less friction.
+There *are* cases where a multi-stage Dockerfile still makes sense—mainly with interpreted languages (like Python or Ruby). Because tests and SAST can run directly against the source code and lockfiles without a heavy upfront compilation step, you don't need extra CI instrumentation and can let the Dockerfile handle the end-to-end build with much less friction.
 
 **A word of warning, though:** the moment you start handing out escape hatches early, you will never stop. Every team will convince themselves they are the special case.
 
