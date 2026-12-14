@@ -1,7 +1,7 @@
 ---
 layout: post
 title: "The Border Is a Bit Broader"
-date: 2026-12-15 09:00:00 +1100
+date: 2026-12-15 00:00:00 +1100
 categories: [platform-engineering]
 ---
 
