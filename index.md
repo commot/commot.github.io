@@ -1,6 +1,6 @@
 ---
 layout: home
-title: Home
+title: Field notes from the platform trenches
 ---
 
-Welcome to **Platform Engineering: A Perspective from the Trenches**—practical field notes on platform engineering, container supply chains, cloud architecture, and the trade-offs that emerge in real teams.
+Practical patterns, honest trade-offs, and hard-won lessons from building platforms, securing container supply chains, and designing cloud architecture for real teams.
