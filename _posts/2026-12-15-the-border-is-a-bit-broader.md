@@ -7,7 +7,7 @@ categories: [platform-engineering]
 
 What is the border of your environment? Your perimeter firewalls? Your WAF? How many entry points are there truly into your environment?
 
-If your mental model of "the perimeter" still looks like a network diagram from ten years ago, you're missing most of the picture. In modern software delivery, a healthy supply chain is essential to a happy life, because we are pulling external software across our borders constantly.
+If your mental model of "the perimeter" still looks like a network diagram from ten years ago, you're missing most of the picture. The border isn't a neat line around a network anymore: a single firewall rule giving a CI runner access to a repository can open a floodgate of packages and artifacts no one was prepared to govern. In modern software delivery, a healthy supply chain is essential to a happy life, because we are pulling external software across our borders constantly.
 
 Container images, OS packages, CLIs, language libraries. You name it, someone is pulling it, no matter what your security policy says on paper. And we've just poured fuel on that fire with AI. We are now squarely in the era of *"Hey Mr. AI, I need this working, find a way to install it,"* or worse, Mr. AI deciding on its own to pull down a package or script just to run something else.
 
