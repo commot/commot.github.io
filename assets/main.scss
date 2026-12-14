@@ -420,3 +420,302 @@ body {
     font-size: 16px;
   }
 }
+
+/* Editorial treatment: paper, ink, and a single restrained accent. */
+:root {
+  --ink: #29251f;
+  --muted: #746d62;
+  --paper: #f5f1e8;
+  --card: #faf8f2;
+  --line: #d9d1c4;
+  --accent: #a64d32;
+  --accent-dark: #843a25;
+  --night: #29251f;
+}
+
+body {
+  background: var(--paper);
+  color: var(--ink);
+  font-family: Georgia, "Times New Roman", serif;
+  line-height: 1.75;
+}
+
+.site-header {
+  border-top: 0;
+  border-bottom: 1px solid var(--line);
+  background: var(--paper);
+}
+
+.site-header .wrapper {
+  min-height: 76px;
+}
+
+.site-title,
+.site-title:visited {
+  color: var(--ink);
+  font-family: Georgia, "Times New Roman", serif;
+  font-size: 18px;
+  font-weight: 700;
+  letter-spacing: -0.035em;
+}
+
+.site-nav .page-link,
+.site-nav .page-link:visited {
+  color: var(--muted);
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  font-size: 12px;
+  font-weight: 650;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+}
+
+.site-nav .page-link:hover,
+.site-title:hover {
+  color: var(--accent-dark);
+}
+
+.page-content {
+  padding: 48px 0 84px;
+}
+
+.hero {
+  display: block;
+  min-height: 0;
+  margin: 0 0 55px;
+  padding: 42px 0 50px;
+  overflow: visible;
+  border: 0;
+  border-bottom: 1px solid var(--line);
+  border-radius: 0;
+  background: transparent;
+  box-shadow: none;
+  color: var(--ink);
+}
+
+.hero::before {
+  display: none;
+}
+
+.hero-copy {
+  max-width: 770px;
+}
+
+.hero-kicker {
+  display: block;
+  margin: 0 0 23px;
+  color: var(--accent-dark);
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.15em;
+  text-transform: uppercase;
+}
+
+.hero-kicker::before {
+  display: inline-block;
+  width: 28px;
+  height: 1px;
+  margin: 0 11px 4px 0;
+  background: var(--accent);
+  content: "";
+}
+
+.hero h1 {
+  max-width: 760px;
+  margin: 0 0 21px;
+  color: var(--ink);
+  font-family: Georgia, "Times New Roman", serif;
+  font-size: clamp(3rem, 7vw, 5.65rem);
+  font-weight: 500;
+  letter-spacing: -0.065em;
+  line-height: 0.99;
+}
+
+.hero h1 em {
+  color: var(--accent-dark);
+  font-weight: 400;
+}
+
+.hero-intro {
+  max-width: 620px;
+  margin: 0 0 24px;
+  color: var(--muted);
+  font-size: clamp(1.05rem, 2vw, 1.2rem);
+  line-height: 1.75;
+}
+
+.hero-cta,
+.hero-cta:visited {
+  display: inline-flex;
+  align-items: center;
+  gap: 9px;
+  padding: 0 0 4px;
+  border: 0;
+  border-bottom: 1px solid var(--accent);
+  border-radius: 0;
+  background: transparent;
+  color: var(--accent-dark);
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  font-size: 12px;
+  font-weight: 750;
+  letter-spacing: 0.07em;
+  text-transform: uppercase;
+}
+
+.hero-cta:hover {
+  transform: none;
+  background: transparent;
+  color: var(--ink);
+  text-decoration: none;
+}
+
+.hero-cta span {
+  font-size: 15px;
+}
+
+.home > h2 {
+  margin: 0 0 10px;
+  color: var(--muted);
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  font-size: 11px;
+  letter-spacing: 0.16em;
+}
+
+.home > h2::after {
+  background: var(--line);
+}
+
+.post-list {
+  display: block;
+}
+
+.post-list > li {
+  min-height: 0;
+  margin: 0;
+  padding: 23px 42px 25px 0;
+  border: 0;
+  border-top: 1px solid var(--line);
+  border-radius: 0;
+  background: transparent;
+  box-shadow: none;
+  transition: color 150ms ease, padding-left 150ms ease;
+}
+
+.post-list > li:hover {
+  transform: none;
+  padding-left: 8px;
+  border-color: var(--line);
+  background: transparent;
+  box-shadow: none;
+}
+
+.post-meta {
+  color: var(--muted);
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  font-size: 10px;
+  letter-spacing: 0.12em;
+}
+
+.post-list h3 {
+  margin: 8px 0 0;
+}
+
+.post-link,
+.post-link:visited {
+  color: var(--ink);
+  font-family: Georgia, "Times New Roman", serif;
+  font-size: clamp(1.45rem, 3vw, 1.9rem);
+  font-weight: 500;
+  letter-spacing: -0.035em;
+}
+
+.post-link:hover {
+  color: var(--accent-dark);
+}
+
+.post-list > li::after {
+  right: 3px;
+  bottom: 30px;
+  color: var(--accent);
+  content: "↗";
+  font-family: Georgia, "Times New Roman", serif;
+  font-size: 18px;
+  font-weight: 400;
+  letter-spacing: 0;
+}
+
+.post-title,
+.post-content h2,
+.post-content h3 {
+  font-family: Georgia, "Times New Roman", serif;
+}
+
+.post-title {
+  font-weight: 500;
+}
+
+.post-content {
+  max-width: 760px;
+  color: #39342d;
+  font-family: Georgia, "Times New Roman", serif;
+  font-size: 19px;
+  line-height: 1.85;
+}
+
+.site-footer {
+  border-top: 1px solid var(--line);
+  background: transparent;
+  color: var(--muted);
+}
+
+.site-footer h2,
+.site-footer a,
+.site-footer a:visited,
+.site-footer .footer-col-wrapper {
+  color: var(--muted);
+}
+
+.site-footer a:hover {
+  color: var(--accent-dark);
+}
+
+@media screen and (max-width: 600px) {
+  .site-header .wrapper {
+    min-height: 62px;
+  }
+
+  .site-nav {
+    background: var(--paper);
+    border-color: var(--line);
+  }
+
+  .site-nav .menu-icon > svg {
+    fill: var(--ink);
+  }
+
+  .hero {
+    margin-bottom: 38px;
+    padding: 34px 0 38px;
+  }
+
+  .hero h1 {
+    font-size: clamp(2.8rem, 13vw, 4rem);
+  }
+
+  .post-list > li {
+    padding: 20px 34px 22px 0;
+  }
+
+  .post-list > li:hover {
+    padding-left: 5px;
+  }
+
+  .post-list > li::after {
+    right: 0;
+    bottom: 27px;
+  }
+
+  .post-content {
+    font-size: 17px;
+  }
+}
