@@ -7,7 +7,7 @@ categories: [platform-engineering]
 
 What is the border of your environment? Your perimeter firewalls? Your WAF? How many entry points are there truly into your environment?
 
-If your mental model of "the perimeter" still looks like a network diagram from ten years ago, you're missing most of the picture. The border isn't a neat line around a network anymore: a single firewall rule giving a CI runner access to a repository can open a floodgate of packages and artifacts no one was prepared to govern. And if cloud egress isn't explicitly governed, a workload or team can create its own route out—bypassing the controls you assumed defined the perimeter. In modern software delivery, a healthy supply chain is essential to a happy life, because we are pulling external software across our borders constantly.
+If your mental model of "the perimeter" still looks like a network diagram from ten years ago, you're missing most of the picture. The border is wider than that diagram suggests, and it can be perforated with surprising ease. A firewall rule that lets a CI runner reach a repository, or an egress route opened for a workload, may look like a narrow exception. But those paths can carry software into developer environments, CI jobs, and production, whether that software was explicitly approved or slipped through a gap no one thought was a problem.
 
 Container images, OS packages, CLIs, language libraries. You name it, someone is pulling it, no matter what your security policy says on paper. And we've just poured fuel on that fire with AI. We are now squarely in the era of *"Hey Mr. AI, I need this working, find a way to install it,"* or worse, Mr. AI deciding on its own to pull down a package or script just to run something else.
 
@@ -45,6 +45,16 @@ Instead of treating curation as a silver bullet, you have to actively control **
 *   **Control where they pull from:** Govern software ingress by enforcing strict network egress rules and registry policies so developers, CI runners, and clusters cannot bypass your internal registries and fetch directly from the public internet. Separate your internal repositories by trust level so a package allowed into a build cache is not automatically pullable by production.
 *   **Control who can pull:** Scope access tightly by identity and workload. Your local dev environments, CI pipelines, and production clusters do not all need access to the same upstream proxies. Only trusted build pipelines should be pulling from external caches, while production clusters should only pull verified, immutable artifacts from a locked-down internal repository.
 
+## Set Rules for What Crosses
+
+Before writing rules, understand your risk appetite and what is already in the environment. Map the repositories, registries, packages, and routes people and workloads actually depend on, and identify where those artifacts end up. Work from that detail upward, then tighten controls in steps with the teams who rely on them. A top-down policy built on assumptions can break builds and services, and no one will thank you for that.
+
+Be explicit about which repositories and registries your organisation trusts. Decide what should be mirrored internally, which sources developers and build systems may use, and what must never be pulled directly into production. Make approved mirrors the normal path, and require teams to justify new sources or packages instead of letting every developer, pipeline, or AI tool install whatever it finds.
+
+You cannot govern what you cannot see. Track what is being pulled, from which source, by which identity, and where it is used. Record enough provenance to trace an artifact from its upstream source through the build and into the runtime. A package that is acceptable in a disposable development environment is not automatically acceptable in a production image.
+
+Trust the infrastructure as carefully as the software. Some environments, especially shared or externally managed CI runners, should be treated as low trust. Keep runners ephemeral, isolate them from production networks and credentials, restrict their egress, and monitor their activity. Treat anything they produce as untrusted until it has been checked and deliberately promoted. If low-trust infrastructure is not recognised and contained as such, it becomes another hole in the perimeter.
+
 ## Treating the Whole Supply Chain as Your Perimeter
 
 If you want to actually secure modern delivery, you have to stop treating the supply chain as a single checkpoint right before production. Your border exists everywhere external code enters your ecosystem:
@@ -60,7 +70,7 @@ It's time to think through the full supply chain: every border, every internal u
 
 If anyone from security is listening, junior, mid, or senior, please, please, please realise this: **a high or critical vulnerability is not automatically a high risk.**
 
-A high risk is a vulnerability sitting in a position where it can actually be exploited and where it genuinely adds to your attack surface. Context is, and will always be, king. If you blindly prioritise every high and critical vulnerability that walks through the door without looking at where it runs or how it can be reached, you will burn out your engineers and destroy trust with your app teams.
+A high risk is a vulnerability sitting in a position where it can actually be exploited and where it genuinely adds to your attack surface. Context is, and will always be, king. That context includes whether the software is running on infrastructure you trust, and whether that infrastructure is isolated and monitored appropriately. If you blindly prioritise every high and critical vulnerability that walks through the door without looking at where it runs or how it can be reached, you will burn out your engineers and destroy trust with your app teams.
 
 In a modern world where AI is actively probing and attacking perimeters at machine speed, chasing every raw vulnerability rating is a losing game. If we keep prioritising every vulnerability in isolation rather than fully understanding and controlling our end-to-end supply chain, we have already lost.
 
