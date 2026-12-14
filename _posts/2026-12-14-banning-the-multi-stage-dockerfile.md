@@ -5,8 +5,6 @@ date: 2026-12-14 09:00:00 +1100
 categories: [platform-engineering]
 ---
 
-# Banning the Multi-stage Dockerfile
-
 Hope you liked the clickbait title.
 
 Look to your left, look to your right—the multi-stage Dockerfile is still the gold standard taught in almost every course and tutorial. And honestly? They’re great. On paper, a multi-stage Dockerfile is a thing of beauty: a complete, self-contained record from source code to final artifact, with reusable stages that work the exact same way on your machine as they do on mine.
@@ -31,20 +29,24 @@ The actual way forward is simpler: **shift the multi-stage pattern left.**
 
 Leave the complex multi-stage Dockerfiles to the people who actually want to maintain them—the platform team. Instead of using multi-stage builds to compile applications, use them to organize, version, and maintain your **golden images**.
 
-In this model, the platform team owns a central repository with a clear multi-stage Dockerfile that produces a matched set of golden containers: **Build**, **Dev**, and **Runtime**. The **Dev** stage powers local DevContainers for the developer inner loop. You *could* bundle those tools straight into the builder, but splitting them out keeps your CI builder lean instead of bloating it with unnecessary interactive dev tools.
+In this model, the platform team owns a central repository with a clear multi-stage Dockerfile that produces a matched set of golden containers: **Build**, **Dev**, and **Runtime**. Each stage has one job:
+
+*   **Build** is the CI workhorse. It contains the SDKs, compilers, organization certificates, internal tooling, and dependencies required to run CI tasks and build, test, and package the application.
+*   **Dev** powers local DevContainers and the developer inner loop. It can add interactive tools—such as Git, shell utilities, and editor helpers—on top of the build foundation, without bloating the CI builder with tools CI does not need.
+*   **Runtime** starts from a minimal production base and contains only the published application and the dependencies required to run it. Strip out everything else: no SDK, compiler, package manager, or kitchen sync.
 
 > **WARNING:** Lack of SHA pinning might trigger some audiences.
 
 ```dockerfile
 # Platform Team's Golden Image Repo
-FROM [mcr.microsoft.com/dotnet/sdk:8.0](https://mcr.microsoft.com/dotnet/sdk:8.0) AS builder
-# Add org certs, internal tooling, and CI runner dependencies
+FROM mcr.microsoft.com/dotnet/sdk:8.0 AS build
+# Add org certs, internal tooling, and dependencies required for CI and builds
 
-FROM builder AS dev
-# Layer interactive tools (git, shell utilities, linters) for local DevContainers
+FROM build AS dev
+# Add interactive tools (git, shell utilities, editor helpers) for DevContainers
 
-FROM [mcr.microsoft.com/dotnet/aspnet:8.0-chiseled](https://mcr.microsoft.com/dotnet/aspnet:8.0-chiseled) AS runtime
-# Hardened, non-root, minimal production base
+FROM mcr.microsoft.com/dotnet/aspnet:8.0-chiseled AS runtime
+# Minimal hardened production base; no SDK or build toolchain
 ```
 
 From there, your CI/CD pipeline (whether Azure DevOps or GitHub Actions) executes its build, test, and scan tasks *inside* the golden builder container. You still get environment and architecture parity, but your native CI tasks work out of the box. Once the artifact is built and tested, it gets dropped into a dead-simple, single-stage runtime Dockerfile in the application repo:
