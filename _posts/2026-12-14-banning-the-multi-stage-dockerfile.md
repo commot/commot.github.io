@@ -80,3 +80,7 @@ There *are* cases where a multi-stage Dockerfile still makes sense—mainly with
 **A word of warning, though:** the moment you start handing out escape hatches early, you will never stop. Every team will convince themselves they are the special case.
 
 Save the exceptions for the genuine edge cases. For everyone else? Ban the multi-stage.
+
+---
+
+*Opinions are my own and do not represent the views of my employer.*
