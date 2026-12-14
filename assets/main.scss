@@ -57,6 +57,21 @@ body {
   font-weight: 600;
 }
 
+.site-nav {
+  float: none;
+  margin-left: auto;
+}
+
+.site-nav .trigger {
+  display: flex;
+  align-items: center;
+  gap: 24px;
+}
+
+.site-nav .page-link:not(:last-child) {
+  margin-right: 0;
+}
+
 .site-nav .page-link:hover,
 .site-title:hover {
   color: #f4a27d;
@@ -129,7 +144,7 @@ body {
 .hero h1 {
   margin: 0 0 20px;
   color: #fbfaf7;
-  font-size: clamp(2.8rem, 7vw, 5.2rem);
+  font-size: clamp(2.6rem, 5vw, 4rem);
   font-weight: 760;
   letter-spacing: -0.075em;
   line-height: 0.99;
