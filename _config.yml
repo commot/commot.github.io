@@ -1,0 +1,4 @@
+title: "Platform Engineering Field Notes"
+description: "Notes on platform engineering, container supply chains, and cloud architecture"
+theme: minima
+permalink: /:year/:month/:day/:title/
